@@ -543,18 +543,173 @@
     transform: translateY(0);
   }
 
-  /* Mobile */
+  /* ── Hamburger button (hidden on desktop) ── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px; height: 36px;
+    background: none; border: none;
+    cursor: pointer; padding: 4px;
+    z-index: 200;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 100%; height: 1px;
+    background: var(--gold);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* ── Mobile drawer ── */
+  .nav-drawer {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(10,9,6,0.97);
+    z-index: 150;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .nav-drawer.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .nav-drawer a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-drawer a:hover { color: var(--gold); }
+  .nav-drawer .drawer-reserve {
+    margin-top: 1rem;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* ── Tablet (≤ 900px) ── */
   @media (max-width: 900px) {
-    nav { padding: 1.5rem 2rem; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+
+    nav { padding: 1.2rem 2rem; }
     .nav-links { display: none; }
-    .about, .chef-section { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 2rem; }
-    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-    .gallery-item:first-child { grid-row: auto; }
-    .reservation-form { grid-template-columns: 1fr; }
-    .footer-grid { grid-template-columns: 1fr 1fr; }
-    .menu-section, .ambiance, .reservations { padding: 6rem 2rem; }
+    .nav-reserve { display: none; }
+    .nav-hamburger { display: flex; }
+    .nav-drawer { display: flex; }
+
+    .hero-title { font-size: clamp(3.8rem, 14vw, 7rem); }
+    .hero-cta { flex-direction: column; align-items: center; gap: 1rem; }
+    .btn-primary, .btn-secondary { width: 100%; max-width: 280px; text-align: center; padding: 1rem 2rem; }
+    .hero-line-left, .hero-line-right { display: none; }
+
+    .about {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      padding: 6rem 2rem;
+    }
+    .about-accent-box { display: none; }
+    .about-accent-number { font-size: 5rem; top: -2rem; left: -1rem; }
+    .stat-row { gap: 2rem; }
+
+    .menu-section { padding: 6rem 2rem; }
+    .menu-tabs { gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
     .menu-grid { grid-template-columns: 1fr; }
     .menu-item:nth-child(odd) { border-right: none; }
+
+    .ambiance { padding: 6rem 2rem; }
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+    .gallery-item:first-child { grid-row: auto; }
+    .gallery-grid { grid-template-rows: 220px 220px 220px; }
+
+    .chef-section {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      padding: 6rem 2rem;
+    }
+    .chef-img { aspect-ratio: 4/3; max-width: 400px; margin: 0 auto; width: 100%; }
+    .chef-name { font-size: 2.5rem; }
+
+    .reservations { padding: 6rem 2rem; }
+    .reservation-form { grid-template-columns: 1fr; }
+
+    footer { padding: 4rem 2rem 2rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  /* ── Mobile (≤ 600px) ── */
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.2rem; }
+    .nav-logo { font-size: 1.5rem; }
+
+    .hero-title { font-size: clamp(3rem, 16vw, 5rem); }
+    .hero-eyebrow { font-size: 0.55rem; letter-spacing: 0.35em; }
+    .hero-subtitle { font-size: 0.6rem; }
+    .hero-cta { gap: 0.8rem; }
+    .btn-primary, .btn-secondary { max-width: 100%; padding: 0.9rem 1.5rem; font-size: 0.6rem; }
+    .scroll-hint { bottom: 1.5rem; }
+
+    .about { padding: 4rem 1.2rem; gap: 2rem; }
+    .section-title { font-size: clamp(2rem, 9vw, 3rem); }
+    .stat-row { flex-direction: row; gap: 1.2rem; flex-wrap: wrap; }
+    .stat-num { font-size: 2.2rem; }
+
+    .menu-section { padding: 4rem 1.2rem; }
+    .menu-header { margin-bottom: 3rem; }
+    .menu-tabs { gap: 1rem; margin-bottom: 3rem; }
+    .menu-tabs li { font-size: 0.6rem; }
+    .menu-item { padding: 1.8rem 1rem; }
+    .menu-item-name { font-size: 1.1rem; }
+    .menu-item-price { font-size: 1rem; }
+
+    .ambiance { padding: 4rem 1.2rem; }
+    .gallery-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(5, 200px);
+    }
+
+    .chef-section { padding: 4rem 1.2rem; gap: 2rem; }
+    .chef-img { aspect-ratio: 1/1; }
+    .chef-name { font-size: 2rem; }
+    .chef-quote { font-size: 1.2rem; }
+
+    .reservations { padding: 4rem 1.2rem; }
+    .form-input, .form-select { padding: 0.9rem 1rem; font-size: 0.75rem; }
+    .btn-submit { padding: 1.1rem; font-size: 0.6rem; }
+
+    footer { padding: 3rem 1.2rem 2rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-logo { font-size: 2rem; }
+    .footer-bottom { font-size: 0.55rem; }
+  }
+
+  /* ── Small phones (≤ 390px) ── */
+  @media (max-width: 390px) {
+    .hero-title { font-size: clamp(2.5rem, 17vw, 4rem); }
+    .hero-cta { gap: 0.6rem; }
+    .section-title { font-size: clamp(1.8rem, 10vw, 2.5rem); }
+    .menu-item-header { flex-direction: column; gap: 0.3rem; align-items: flex-start; }
+    .stat-row { gap: 1rem; }
   }
 </style>
 </head>
@@ -573,7 +728,19 @@
     <li><a href="#chef">Chef</a></li>
   </ul>
   <a href="#reservations" class="nav-reserve">Reserve a Table</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- MOBILE DRAWER -->
+<div class="nav-drawer" id="navDrawer">
+  <a href="#about"      class="drawer-link">Philosophy</a>
+  <a href="#menu"       class="drawer-link">Menu</a>
+  <a href="#ambiance"   class="drawer-link">Ambiance</a>
+  <a href="#chef"       class="drawer-link">Chef</a>
+  <a href="#reservations" class="drawer-reserve">Reserve a Table</a>
+</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -854,33 +1021,56 @@
 </footer>
 
 <script>
-  // Custom cursor
+  // ── Custom cursor (desktop only) ──
+  const isTouchDevice = () => window.matchMedia('(hover: none)').matches;
   const cursor = document.getElementById('cursor');
   const ring = document.getElementById('cursorRing');
   let mx = 0, my = 0, rx = 0, ry = 0;
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx + 'px';
-    cursor.style.top = my + 'px';
-  });
-  function animateRing() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.left = rx + 'px';
-    ring.style.top = ry + 'px';
-    requestAnimationFrame(animateRing);
-  }
-  animateRing();
-  document.querySelectorAll('a, button, .menu-tabs li, .gallery-item').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      ring.style.width = '60px'; ring.style.height = '60px'; ring.style.opacity = '1';
+
+  if (!isTouchDevice()) {
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
     });
-    el.addEventListener('mouseleave', () => {
-      ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '0.6';
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+    document.querySelectorAll('a, button, .menu-tabs li, .gallery-item').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        ring.style.width = '60px'; ring.style.height = '60px'; ring.style.opacity = '1';
+      });
+      el.addEventListener('mouseleave', () => {
+        ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '0.6';
+      });
+    });
+  }
+
+  // ── Hamburger / drawer ──
+  const hamburger = document.getElementById('hamburger');
+  const navDrawer = document.getElementById('navDrawer');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = navDrawer.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  // Close drawer when any link inside it is clicked
+  navDrawer.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navDrawer.classList.remove('open');
+      hamburger.classList.remove('open');
+      document.body.style.overflow = '';
     });
   });
 
-  // Scroll reveal
+  // ── Scroll reveal ──
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
@@ -888,7 +1078,7 @@
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-  // Menu tabs
+  // ── Menu tabs ──
   document.querySelectorAll('.menu-tabs li').forEach(tab => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.menu-tabs li').forEach(t => t.classList.remove('active'));
@@ -896,17 +1086,19 @@
     });
   });
 
-  // Nav scroll effect
+  // ── Nav scroll effect ──
   window.addEventListener('scroll', () => {
     const nav = document.querySelector('nav');
+    const isMobile = window.innerWidth <= 600;
+    const hPad = isMobile ? '1.2rem' : window.innerWidth <= 900 ? '2rem' : '4rem';
     if (window.scrollY > 80) {
       nav.style.background = 'rgba(10,9,6,0.97)';
       nav.style.backdropFilter = 'blur(12px)';
-      nav.style.padding = '1rem 4rem';
+      nav.style.padding = `1rem ${hPad}`;
     } else {
       nav.style.background = 'linear-gradient(to bottom, rgba(10,9,6,0.9), transparent)';
       nav.style.backdropFilter = 'blur(2px)';
-      nav.style.padding = '2rem 4rem';
+      nav.style.padding = `${isMobile ? '1rem' : '2rem'} ${hPad}`;
     }
   });
 </script>
